@@ -1,0 +1,62 @@
+﻿@model CodeFirstMVC.Models.Student
+
+@{
+    ViewData["Title"] = "Edit Student";
+    var selectedDegrees = ViewBag.SelectedDegrees as List<int> ?? new List<int>();
+}
+
+<h2>Edit Student</h2>
+
+<form asp-action="Edit" method="post" >
+
+
+    <input type="hidden" asp-for="StudentId" name="StudentId" value="@Model.StudentId" />
+
+    <div class="form-group mb-2">
+        <label>Student Name : </label>
+        <input asp-for="StudentName" name="StudentName" class="form-control" value="@Model.StudentName" />
+    </div>
+
+    <div class="form-grop mb-2">
+        <label>Department</label>
+        <select asp-for="DepartmentId" class="form-control" name="DepartmentId">
+            <option value="">-- Select Department --</option>
+            @foreach (var dept in ViewBag.Departments)
+            {
+                <option value="@dept.DepartmentId"
+                        selected="@(dept.DepartmentId == Model.DepartmentId)">
+                    @dept.DepartmentName
+                </option>
+            }
+        </select>
+    </div>
+
+    <div class="form-group mb-2">
+        <label>Join Date</label>
+        <input asp-for="JoinDate" type="date" class="form-control" name="JoinDate" value="@Model.JoinDate.ToString("yyyy-MM-dd")" />
+    </div>
+
+    <div class="form-group mb-2">
+        <div class="mb-2">
+        <label>Gender</label><br />
+        <input type="radio" name="Gender" value="1" checked="@(Model.Gender == CodeFirstMVC.Models.Gender.Male)" /> Male <br />
+        <input type="radio" name="Gender" value="2" checked="@(Model.Gender == CodeFirstMVC.Models.Gender.Female)"/> Female <br />
+        <input type="radio" name="Gender" value="3" checked="@(Model.Gender == CodeFirstMVC.Models.Gender.Other)"/> Other <br />
+        </div>
+    </div>
+
+    <div class="form-group mb-3">
+        <label>Degrees</label><br />
+        @foreach (var degree in ViewBag.Degrees)
+        {
+            <input type="checkbox"
+                   name="selectedDegrees"
+                   value="@degree.DegreeId"
+                   @(selectedDegrees.Contains(degree.DegreeId) ? "checked" : "") />
+            @degree.DegreeName <br />
+        }
+    </div>
+
+    <button type="submit" class="btn btn-primary">Update</button>
+    <a asp-action="Index" class="btn btn-secondary">Back</a>
+ </form>

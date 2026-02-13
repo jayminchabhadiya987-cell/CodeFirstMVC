@@ -1,0 +1,51 @@
+﻿@model CodeFirstMVC.Models.Student
+
+@{
+    ViewData["Title"] = "Add Student";
+}
+
+<h2>Add Student</h2>
+
+<form method="post" action="/Students/Create">
+
+    <div class="mb-2">
+        <label>Student Name</label>
+        <input name="StudentName" class="form-control" />
+    </div>
+
+    <div class="mb-2">
+        <label>Department</label>
+        <select name="DepartmentId" class="form-control">
+            <option value="">-- Select Department --</option>
+            @foreach (var dept in ViewBag.Departments)
+            {
+                <option value="@dept.DepartmentId">@dept.DepartmentName</option>
+            }
+        </select>
+    </div>
+
+    <div class="mb-2">
+        <label>Join Date</label>
+        <input type="date" name="JoinDate" class="form-control" />
+    </div>
+
+    <div class="mb-2">
+        <label>Gender</label><br />
+        <input type="radio" name="Gender" value="1" /> Male <br />
+        <input type="radio" name="Gender" value="2" /> Female <br />
+        <input type="radio" name="Gender" value="3" /> Other
+    </div>
+
+    <div class="mb-3">
+        <label>Degree</label><br />
+        @foreach (var degree in ViewBag.Degrees)
+        {
+            <input type="checkbox" name="selectedDegrees" value="@degree.DegreeId" />
+            @degree.DegreeName <br />
+        }
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a href="/Students" class="btn btn-secondary">Back</a>
+
+</form>

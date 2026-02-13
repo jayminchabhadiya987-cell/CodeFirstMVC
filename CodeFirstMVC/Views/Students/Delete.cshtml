@@ -1,0 +1,10 @@
+﻿@model CodeFirstMVC.Models.Student
+
+<h2>Delete Student</h2>
+
+<p>Are you sure you want to delete <b>@Model.StudentName</b>?</p>
+
+<form method="post">
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a href="/Students" class="btn btn-secondary">Cancel</a>
+</form>

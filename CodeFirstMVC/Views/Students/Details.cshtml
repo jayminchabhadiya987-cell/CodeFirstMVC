@@ -1,0 +1,18 @@
+﻿@model CodeFirstMVC.Models.Student
+
+<h2>Student Details</h2>
+
+<p><b>Name:</b> @Model.StudentName</p>
+<p><b>Department:</b> @Model.Department.DepartmentName</p>
+<p><b>Join Date:</b> @Model.JoinDate.ToShortDateString()</p>
+<p><b>Gender:</b> @Model.Gender</p>
+
+<p><b>Degrees:</b></p>
+<ul>
+@foreach (var d in Model.StudentDegrees)
+{
+    <li>@d.Degree.DegreeName</li>
+}
+</ul>
+
+<a href="/Students" class="btn btn-secondary">Back</a>

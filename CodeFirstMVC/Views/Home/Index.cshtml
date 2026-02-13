@@ -1,0 +1,10 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h2>CodeFirstMVC Student Management System</h2>
+
+<hr />
+
+@Html.ActionLink("Add Student", "Create", "Students", null, new { @class = "btn btn-success ms-2" })
+@Html.ActionLink("View Students", "Index", "Students", null, new { @class = "btn btn-primary ms-2" })
